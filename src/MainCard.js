@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Input from "./Input";
 import Output from "./Output";
 
-export default function MainCard({ userName, setName, userAge, setAge, image, setImage }) {
+export default function MainCard({ userName, setName, userAge, setAge, image, setImage, message, setMessage }) {
 
 
   return (
@@ -16,6 +16,8 @@ export default function MainCard({ userName, setName, userAge, setAge, image, se
         setName={setName}
         age={userAge}
         setAge={setAge}
+        message={message}
+        setMessage={setMessage}
         image={image}
         setImage={setImage}
       />

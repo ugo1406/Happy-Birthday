@@ -1,10 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import confetti from"canvas-confetti";
 import Output from "./Output";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Gallery from "./Gallery";
 
-export default function PageContinue({ userName, userAge, image, setImage }) {
+export default function PageContinue({ userName, userAge, message, setMessage, image, setImage }) {
+
+const { cardId } = useParams();
+
+const [card, setCard] = useState(null);
+
+const shareLink = `${window.location.origin}/card/${cardId}`;
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(shareLink);
+
+    alert("Link copied!");
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 useEffect(() => {
   // Top-left
   confetti({
@@ -46,6 +63,32 @@ useEffect(() => {
   });
 }, []);
 
+useEffect(() => {
+  async function getCard() {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/cards/${cardId}`
+      );
+
+      const data = await response.json();
+
+      console.log(data);
+
+      setCard(data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  if (cardId) {
+    getCard();
+  }
+}, [cardId]);
+
+if (cardId && !card) {
+  return <h2>Loading...</h2>;
+}
+
     return(
       <>
       <nav>
@@ -59,7 +102,22 @@ useEffect(() => {
 
       <div className="page-continue">
          
-      <Output userName={userName} userAge={userAge} />
+         {cardId && (
+  <button onClick={copyLink}>
+    Copy Share Link
+  </button>
+)}
+     
+     <Output
+  userName={cardId ? card?.name : userName}
+  userAge={cardId ? card?.age : userAge}
+  message={cardId ? card?.message : message}
+/>
+      
+
+<div className="continue">
+      <Gallery image={image} setImage={setImage} />
+      </div>
         </div>
     </>)
         
