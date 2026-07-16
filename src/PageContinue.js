@@ -67,7 +67,7 @@ useEffect(() => {
   async function getCard() {
     try {
       const response = await fetch(
-        `http://localhost:5000/cards/${cardId}`
+        `https://todayisforyou.onrender.com/cards/${cardId}`
       );
 
       const data = await response.json();

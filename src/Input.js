@@ -20,7 +20,7 @@ export default function Input({
   async function handleSubmit() {
     console.log("Button clicked");
     try {
-      const response = await fetch("http://localhost:5000/cards", {
+      const response = await fetch( "https://todayisforyou.onrender.com/cards", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
